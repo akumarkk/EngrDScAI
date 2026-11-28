@@ -7,7 +7,7 @@ import random
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-DATA_DIR = Path(__file__).resolve().parent / "data"
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 COUNTIES = {
     "King": ["D-01", "D-02", "D-03"],
@@ -19,14 +19,24 @@ COUNTIES = {
 PARTIES = ["DEM", "REP", "IND", "LIB", "GRN", "UNA"]
 PARTY_WEIGHTS = [0.36, 0.28, 0.22, 0.04, 0.03, 0.07]
 
-FIRST_NAMES = [
-    "Alice", "Bob", "Carlos", "Diana", "Elena", "Frank", "Grace", "Hector",
-    "Irene", "Jamal", "Kiran", "Liam", "Maya", "Noah", "Olivia", "Priya",
-    "Quinn", "Rafael", "Sofia", "Tariq", "Uma", "Victor", "Wendy", "Xavier",
+INDIAN_FIRST_NAMES = [
+    "Aarav", "Ananya", "Arun", "Arjun", "Deepak", "Divya", "Harish", "Ishaan",
+    "Kavya", "Kiran", "Meera", "Neha", "Nikhil", "Pooja", "Pranav", "Priya",
+    "Rahul", "Rohan", "Sanjay", "Shreya", "Siddharth", "Sneha", "Vikram", "Vivek",
 ]
-LAST_NAMES = [
-    "Smith", "Johnson", "Patel", "Garcia", "Chen", "Kim", "Williams", "Brown",
-    "Martinez", "Davis", "Miller", "Wilson", "Anderson", "Taylor", "Thomas", "Lee",
+INDIAN_LAST_NAMES = [
+    "Sharma", "Patel", "Iyer", "Nair", "Reddy", "Kulkarni", "Deshmukh", "Rao",
+    "Menon", "Gupta", "Joshi", "Verma", "Subramanian", "Krishnamurthy", "Bhat", "Agarwal",
+]
+
+AMERICAN_FIRST_NAMES = [
+    "Alice", "Benjamin", "Charlotte", "Daniel", "Emily", "Frank", "Grace", "Hannah",
+    "Jacob", "Katherine", "Liam", "Madison", "Noah", "Olivia", "Parker", "Quinn",
+    "Rachel", "Samuel", "Taylor", "Victoria", "William", "Zachary",
+]
+AMERICAN_LAST_NAMES = [
+    "Smith", "Johnson", "Williams", "Brown", "Jones", "Miller", "Davis", "Wilson",
+    "Anderson", "Taylor", "Thomas", "Moore", "Jackson", "Martin", "Clark", "Lewis",
 ]
 
 ELECTIONS = [
@@ -63,8 +73,12 @@ def generate_voters(
 
     for i in range(1, num_voters + 1):
         voter_id = f"V-{100000 + i}"
-        first = rng.choice(FIRST_NAMES)
-        last = rng.choice(LAST_NAMES)
+        if rng.random() < 0.45:
+            first = rng.choice(INDIAN_FIRST_NAMES)
+            last = rng.choice(INDIAN_LAST_NAMES)
+        else:
+            first = rng.choice(AMERICAN_FIRST_NAMES)
+            last = rng.choice(AMERICAN_LAST_NAMES)
         birth_year = rng.randint(1940, 2008)
         age = 2024 - birth_year
         reg_date = date(2016, 1, 1) + timedelta(days=rng.randint(0, 3100))
